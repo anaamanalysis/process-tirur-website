@@ -1,0 +1,12 @@
+# Original phone photos and videos (large). The site uses the web copies in media/web.
+media/*.HEIC
+media/*.heic
+media/*.MOV
+media/*.mov
+
+# Reference screen recording (another website), only for design reference
+ref/
+
+# System files
+Thumbs.db
+.DS_Store
