@@ -82,7 +82,9 @@ section { padding: 72px 0; position: relative; }
   background: #fff; color: var(--ink);
 }
 .top.is-light .top__cta { background: var(--ink); color: #fff; }
-.top__cta i, .btn i.dot { width: 8px; height: 8px; border-radius: 50%; background: #25d366; box-shadow: 0 0 0 3px rgba(37,211,102,.25); }
+.wa-ico { width: 22px; height: 22px; flex: none; }
+.top__cta .wa-ico { width: 20px; height: 20px; margin-left: -6px; }
+.btn .wa-ico { margin-left: -6px; }
 
 /* ---------- Buttons ---------- */
 .btns { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -500,7 +502,7 @@ footer a { color: #fff; }
   color: #fff; font-weight: 600; font-size: 14px; text-decoration: none;
 }
 .bar .bar--wa { background: #fff; color: var(--ink); }
-.bar .bar--wa svg { color: #1ea952; }
+.bar .bar--wa .wa-ico { width: 22px; height: 22px; }
 .bar svg { width: 17px; height: 17px; }
 
 /* =========================================================
