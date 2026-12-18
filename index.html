@@ -85,10 +85,7 @@
     </div>
 
     <div class="wrap">
-      <div class="hero__chips">
-        <a class="chip" href="#reviews"><span class="star">★</span> 4.4 · 229 Google reviews</a>
-        <a class="chip" href="#visit" id="heroStatus">Thazhepalam, Tirur</a>
-      </div>
+      <a class="hero__status" href="#visit" id="heroStatus">Thazhepalam, Tirur</a>
       <h1>
         <span class="line"><span>Your all-in-one</span></span>
         <span class="line"><span>printing shop</span></span>
@@ -97,42 +94,19 @@
       <p>Printing, photos, t-shirts, badges, binding and online services under one roof. In Tirur since 2000, with customers from all over Kerala.</p>
       <div class="btns">
         <a class="btn btn--light" href="https://wa.me/919895431044?text=Hi%20Process%2C%20I%20have%20an%20enquiry" target="_blank" rel="noopener"><svg class="wa-ico" aria-hidden="true"><use href="#wa"/></svg>Send us your file</a>
-        <a class="btn btn--glass" href="#services">Explore services <span class="arr">→</span></a>
+        <a class="btn btn--glass" href="#services">Services <span class="arr">→</span></a>
+      </div>
+
+      <!-- Changing Google reviews (from data/reviews.js). Tap to pause. -->
+      <div class="rot" id="reviews" title="Tap to pause / play">
+        <div class="rot__stage" id="rotStage" aria-live="polite"></div>
+        <div class="rot__foot">
+          <span class="rot__bar"><i id="rotBar"></i></span>
+          <a class="rot__more" href="https://maps.app.goo.gl/pLtAB6zYJXHrekoZ9" target="_blank" rel="noopener">Read more reviews on Google →</a>
+        </div>
       </div>
     </div>
     <span class="hero__scroll">Scroll</span>
-  </section>
-
-  <!-- ============ Reviews ============ -->
-  <section id="reviews">
-    <div class="wrap">
-      <p class="eyebrow rise">Reviews</p>
-      <h2 class="h2 rise">Trusted across <em class="serif">Kerala.</em></h2>
-      <div class="rating rise">
-        <div class="rating__score">
-          <span class="rating__num">4.4</span>
-          <div>
-            <span class="stars" aria-label="4.4 out of 5 stars"><span style="width:88%"></span></span>
-            <div class="rating__count">229 Google reviews</div>
-          </div>
-        </div>
-        <div>
-          <p>Been here? Tell others how it went.</p>
-          <div class="btns">
-            <a class="btn" href="https://maps.app.goo.gl/pLtAB6zYJXHrekoZ9" target="_blank" rel="noopener">Read on Google <span class="arr">→</span></a>
-            <a class="btn btn--line" href="https://maps.app.goo.gl/pLtAB6zYJXHrekoZ9" target="_blank" rel="noopener">Write a review</a>
-          </div>
-        </div>
-      </div>
-    </div>
-    <!-- Reviews come from data/reviews.js -->
-    <div class="wrap">
-      <div class="marquee">
-        <div class="row" id="rowA" title="Tap to pause / play"><div class="track"></div></div>
-        <div class="row row--rev" id="rowB" title="Tap to pause / play"><div class="track"></div></div>
-        <p class="marquee__hint" id="marqueeHint">Tap a row to pause</p>
-      </div>
-    </div>
   </section>
 
   <!-- ============ Tilted bands ============ -->
@@ -326,13 +300,7 @@
           <a class="btn btn--line" href="https://maps.app.goo.gl/pLtAB6zYJXHrekoZ9" target="_blank" rel="noopener">Directions</a>
         </div>
 
-        <a class="visit__rating" href="https://maps.app.goo.gl/pLtAB6zYJXHrekoZ9" target="_blank" rel="noopener">
-          <span class="visit__score">4.4</span>
-          <span>
-            <span class="visit__stars">★★★★☆</span><br>
-            <span class="visit__count">229 Google reviews · Read them on Google</span>
-          </span>
-        </a>
+        <a class="visit__rating" href="https://maps.app.goo.gl/pLtAB6zYJXHrekoZ9" target="_blank" rel="noopener"><span class="visit__count">Read our reviews on Google →</span></a>
       </div>
 
       <div>

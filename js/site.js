@@ -72,9 +72,12 @@
     objs.forEach(function (o) {
       var box = o.parentNode.getBoundingClientRect();
       if (box.bottom < -200 || box.top > vh + 200) return;
-      var c = ((vh - box.top) / (vh + box.height)) - 0.5;   // -0.5 … 0.5 across the section
-      var ty = (parseFloat(o.dataset.y) || 0) * c * 2;
-      var r = (parseFloat(o.dataset.r) || 0) * c * 2 + (parseFloat(o.dataset.rot) || 0);
+      // top-of-page objects start in place and move as you scroll down;
+      // others move across their section as it passes through the screen
+      var c = o.closest('.hero, .cat-hero') ? Math.min(1, y / vh)
+        : (((vh - box.top) / (vh + box.height)) - 0.5) * 2;
+      var ty = (parseFloat(o.dataset.y) || 0) * c;
+      var r = (parseFloat(o.dataset.r) || 0) * c + (parseFloat(o.dataset.rot) || 0);
       var d = parseFloat(o.dataset.depth) || 0;
       o.style.transform = 'translate3d(' + (mx * d) + 'px,' + (ty + my * d) + 'px,0) rotate(' + r + 'deg)';
     });
@@ -168,6 +171,43 @@
         $('#marqueeHint').textContent = $('.row.is-paused') ? 'Paused · tap again to play' : 'Tap a row to pause';
       });
     });
+  }
+
+  /* ---------- Changing review card in the hero ---------- */
+  var rot = $('#reviews.rot'), stage = $('#rotStage');
+  if (rot && stage && window.REVIEWS && REVIEWS.length) {
+    var items = REVIEWS.map(function (r) {
+      var el = document.createElement('div'); el.className = 'rot__item';
+      var top = document.createElement('div'); top.className = 'rot__top';
+      top.innerHTML = '<span class="rv__stars" aria-label="' + r.stars + ' out of 5 stars">' + '★'.repeat(r.stars) + '<i>' + '★'.repeat(5 - r.stars) + '</i></span>';
+      var nm = document.createElement('span'); nm.textContent = r.name;
+      var sub = document.createElement('small'); sub.textContent = 'Google review';
+      top.appendChild(nm); top.appendChild(sub);
+      var q = document.createElement('q'); q.textContent = r.text;
+      el.appendChild(top); el.appendChild(q); stage.appendChild(el);
+      return el;
+    });
+    var bar = $('#rotBar'), cur = 0, elapsed = 0, last = null, paused = false;
+    var D = 5000;   // ms each review stays on screen
+    items[0].classList.add('is-on');
+    var tick = function (t) {
+      if (last !== null && !paused) elapsed += t - last;
+      last = t;
+      if (elapsed >= D) {
+        items[cur].classList.remove('is-on');
+        cur = (cur + 1) % items.length;
+        items[cur].classList.add('is-on');
+        elapsed = 0;
+      }
+      bar.style.width = (elapsed / D * 100) + '%';
+      requestAnimationFrame(tick);
+    };
+    if (!reduce) requestAnimationFrame(tick);
+    rot.addEventListener('click', function (e) {
+      if (e.target.closest('a')) return;        // the Google link still works
+      paused = !paused; rot.classList.toggle('is-paused', paused);
+    });
+    document.addEventListener('visibilitychange', function () { last = null; });
   }
 
   /* ---------- Open now / closed (shop time in India) ---------- */
